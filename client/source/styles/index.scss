@@ -1,0 +1,242 @@
+:root {;
+}
+
+#Form_EditForm {
+  .sortablehtmlgrid {
+    .form__field-holder {
+      &:has(.sortable-html-grid-field),
+      &:has(.sortable-html-grid-field-editor) {
+        flex: 0 0 100% !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  }
+}
+
+.sortable-html-grid-field {
+  --_item-min-width: 50px;
+  --_item-gap: 10px;
+  --_columns: 2;
+
+  &:has(.sortable-html-grid-field-item.editing) & {
+    &__action--add-item {
+      display: none;
+    }
+
+    &__action--update-item {
+      display: inline-block;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  &__action {
+    display: inline-block;
+    border-radius: 7px;
+    border: 0;
+    color: var(--cms-text-colour, #000);
+    background-color: var(--cms-background-colour--dynamic, #fff);
+    padding: 6px 15px;
+    font-size: 14px;
+    margin-right: 5px;
+    border: 0;
+    transition:
+      background-color .2s ease,
+      color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--cms-accent-text-colour, #000);
+      background-color: var(--cms-accent-colour, #fff);
+    }
+
+    &--update-item {
+      display: none;
+    }
+
+    &--add-item,
+    &--update-item {
+      color: var(--cms-accent-text-colour, #000);
+      background-color: var(--cms-accent-colour, #fff);
+    }
+
+    [data-icon]:before,
+    svg {
+      display: inline-block;
+    }
+
+    [data-icon] {
+      &:before {
+        translate: 0 .1em;
+        scale: 1.2;
+      }
+    }
+
+    svg {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+      vertical-align: middle;
+      margin-right: 5px;
+      translate: 0 -.1em;
+      scale: 1.5;
+    }
+  }
+
+  &__wrapper {
+    overflow: auto;
+    padding: var(--_item-gap);
+    border-radius: 5px;
+    border: 2px dashed var(--cms-border-colour, #c7c7c7);
+  }
+
+  &__container {
+    --_item-transition-time: 0s;
+
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: var(--_item-gap);
+    position: relative;
+    user-select: none;
+    min-width: calc(var(--_columns) * var(--_item-min-width));
+
+    &.dragging {
+      --_item-transition-time: .3s;
+
+      cursor: grabbing;
+    }
+  }
+}
+
+.sortable-html-grid-field-item {
+  order: var(--_order);
+  position: relative;
+  padding: 50px 10px 20px 10px;
+  border-radius: 5px;
+  color: var(--cms-text-colour, #000);
+  background-color: var(--cms-background-colour--dynamic, #fff);
+  width: calc((100% - (var(--_columns) - 1) * var(--_item-gap)) / var(--_columns));
+  cursor: grab;
+  opacity: 0;
+  overflow: hidden;
+
+  &:before {
+    content: 'S';
+    font-family: "silverstripe";
+    display: block;
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    font-size: 15px;
+    color: inherit;
+    // color: var(--cms-text-colour, #000);
+    // opacity: .5;
+    user-select: none;
+  }
+
+  &.dragging {
+    cursor: grabbing;
+  }
+
+  &.editing {
+    color: var(--cms-accent-text-colour, #000);
+    background-color: var(--cms-accent-colour, #e0f0ff);
+  }
+
+  &.editing & {
+    &__controls {
+      opacity: .2;
+      pointer-events: none;
+    }
+  }
+
+  &.ghost {
+    position: absolute;
+    translate: var(--_x-position, 0) var(--_y-position, 0);
+    z-index: 1;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    width: var(--_width);
+    height: var(--_height);
+    pointer-events: none;
+    box-shadow:
+      0 0 0 0 var(--cms-border-colour, #fff),
+      0 0 30px 10px rgba(0, 0, 0, 0);
+    transition:
+      box-shadow .6s ease,
+      scale var(--_item-transition-time) ease,
+      height var(--_item-transition-time) ease,
+      translate var(--_item-transition-time) ease;
+
+    &.dragging {
+      // scale: 1.04;
+      opacity: 1;
+      z-index: 3;
+      box-shadow:
+        0 0 0 2px var(--cms-border-colour, #fff),
+        0 0 30px 10px rgba(0, 0, 0, .3);
+    }
+
+    &.dragged {
+      z-index: 2;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    z-index: 100;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  &__action {
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    border: 0;
+    color: inherit;
+    background-color: transparent;
+    font-size: 14px;
+    text-align: center;
+    padding: 0;
+    padding: 6px;
+    cursor: pointer!important;
+    transition:
+      background-color .2s ease,
+      color .2s ease;
+
+    &:before {
+      font-family: "silverstripe";
+      display: block;
+      height: 1em;
+      width: 1em;
+      color: inherit;
+      line-height: 1;
+    }
+
+    &--remove-item {
+      &:before {
+        content: 'D';
+        scale: 1.4;
+      }
+    }
+
+    &--edit-item {
+      &:before {
+        content: 'N';
+      }
+    }
+  }
+}
